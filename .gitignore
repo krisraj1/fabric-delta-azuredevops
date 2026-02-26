@@ -1,0 +1,46 @@
+# .gitignore
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Python environment
+.env/
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Azure DevOps / CI files
+*.azure-pipelines.yml.user
+*.secret
+*.cache
+
+# Local configuration
+*.local
+*.log
+
+# MacOS files
+.DS_Store
+
+# VS Code files
+.vscode/
+
+# Python egg and distribution files
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+
+# Parquet and Delta files (local)
+*.parquet
+Tables/
+
+

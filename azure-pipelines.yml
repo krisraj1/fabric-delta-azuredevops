@@ -1,0 +1,28 @@
+#azure-pipelines.yml
+
+trigger:
+  branches:
+    include:
+      - main
+
+variables:
+  - group: fabric-spn-secrets
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: '3.10'
+
+- script: |
+    pip install requests
+    python scripts/run_fabric_notebook.py
+  displayName: 'Run Fabric Notebook'
+  env:
+    TENANT_ID: $(tenant_id)
+    CLIENT_ID: $(client_id)
+    CLIENT_SECRET: $(client_secret)
+    WORKSPACE_ID: $(workspace_id)
+    NOTEBOOK_ITEM_ID: $(notebook_item_id)
